@@ -1,0 +1,504 @@
+/* ============================================================
+   ROBOT — VIKRAM: CSS-3D character, greeting & assistant widget
+   ============================================================ */
+
+/* ---------- Shared robot character ---------- */
+
+.robot {
+  position: relative;
+  width: 120px;
+  height: 150px;
+  transform-style: preserve-3d;
+  animation: robotBob 5.5s ease-in-out infinite;
+  user-select: none;
+}
+
+.robot__halo {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 110px;
+  height: 26px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(67, 217, 232, 0.22), transparent 70%);
+  border-radius: 50%;
+  animation: haloPulse 4s ease-in-out infinite;
+}
+
+.robot__antenna {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 16px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #3a4763, #5b8cff);
+  border-radius: 2px;
+}
+
+.robot__antenna::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--color-accent-3);
+  box-shadow: 0 0 10px var(--color-accent-3);
+  animation: antennaBlink 2.4s ease-in-out infinite;
+}
+
+.robot__head {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 70px;
+  height: 52px;
+  transform: translateX(-50%);
+  border-radius: 16px 16px 12px 12px;
+  background: linear-gradient(165deg, #333f5e 0%, #1d2745 50%, #10182c 100%);
+  border: 1px solid rgba(91, 140, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.35),
+    0 12px 26px rgba(0, 0, 0, 0.5);
+  animation: headLook 7s ease-in-out infinite;
+}
+
+/* Dark visor panel the eyes sit inside */
+.robot__head::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  right: 9px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #0a1020, #101a30);
+  border: 1px solid rgba(67, 217, 232, 0.22);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.robot__eye {
+  position: absolute;
+  top: 15px;
+  width: 17px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #d8fbff, var(--color-accent-3));
+  box-shadow:
+    0 0 10px rgba(67, 217, 232, 0.9),
+    0 0 22px rgba(67, 217, 232, 0.35);
+  animation: eyeBlink 4.2s ease-in-out infinite;
+}
+
+.robot__eye--l { left: 12px; }
+.robot__eye--r { right: 12px; animation-delay: 0.08s; }
+
+.robot__mouth {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 24px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: rgba(67, 217, 232, 0.45);
+}
+
+.robot__neck {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  width: 14px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: #232c44;
+  border-radius: 0 0 4px 4px;
+}
+
+.robot__torso {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  width: 60px;
+  height: 58px;
+  transform: translateX(-50%);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  background: linear-gradient(160deg, #333f5e 0%, #1d2745 60%, #10182c 100%);
+  border-radius: 6px;
+}
+
+/* Chest panel seam */
+.robot__torso::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: rgba(91, 140, 255, 0.18);
+}
+
+.robot__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #bdf3ff, var(--color-accent) 60%, transparent 75%);
+  box-shadow: 0 0 16px rgba(91, 140, 255, 0.8);
+  animation: corePulse 2.2s ease-in-out infinite;
+}
+
+.robot__arm {
+  position: absolute;
+  top: 76px;
+  width: 10px;
+  height: 44px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #333f5e, #141c31);
+  border: 1px solid rgba(91, 140, 255, 0.22);
+}
+
+.robot__arm--l {
+  left: -6px;
+  transform: rotate(14deg);
+  transform-origin: top center;
+}
+
+.robot__arm--r {
+  right: -6px;
+  transform: rotate(-14deg);
+  transform-origin: top center;
+}
+
+.robot.is-waving .robot__arm--r {
+  animation: armWave 0.9s ease-in-out infinite;
+}
+
+.robot__base {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 84px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #333f5e, #10182c);
+  border: 1px solid rgba(91, 140, 255, 0.35);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Thruster lights on the base */
+.robot__base::before,
+.robot__base::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  width: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-accent-3);
+  box-shadow: 0 0 8px rgba(67, 217, 232, 0.8);
+}
+
+.robot__base::before { left: 14px; }
+.robot__base::after  { right: 14px; }
+
+/* ---------- Entrance robot + greeting ---------- */
+
+.entrance__robot {
+  position: absolute;
+  right: clamp(0.5rem, 9vw, 9rem);
+  bottom: clamp(4.5rem, 14vh, 9rem);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  transition:
+    opacity 0.9s var(--ease-out) 0.7s,
+    transform 0.9s var(--ease-out) 0.7s;
+  pointer-events: none;
+}
+
+.is-loaded .entrance__robot {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.entrance__robot.is-done {
+  opacity: 0;
+  transform: translateY(14px) scale(0.85);
+  transition: opacity 0.5s var(--ease-soft), transform 0.5s var(--ease-soft);
+}
+
+.greeting {
+  position: absolute;
+  right: clamp(0.5rem, 9vw, 9rem);
+  bottom: clamp(16rem, 42vh, 22rem);
+  z-index: 3;
+  width: min(320px, 78vw);
+  padding: var(--space-5);
+  background: linear-gradient(160deg, rgba(29, 36, 54, 0.92), rgba(18, 24, 40, 0.92));
+  border: 1px solid rgba(91, 140, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.greeting.is-show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.greeting::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 42px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-right: 1px solid rgba(91, 140, 255, 0.35);
+  border-bottom: 1px solid rgba(91, 140, 255, 0.35);
+  transform: rotate(45deg);
+}
+
+.greeting__text {
+  font-size: var(--text-sm);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.greeting__text strong {
+  color: var(--color-accent-3);
+  font-weight: var(--font-weight-medium);
+}
+
+.greeting__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  background: var(--color-accent-dim);
+  border: 1px solid rgba(91, 140, 255, 0.45);
+  border-radius: 3px;
+  transition: background-color var(--duration-normal) var(--ease-soft), transform var(--duration-normal) var(--ease-out);
+}
+
+.greeting__cta:hover {
+  background: rgba(91, 140, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+/* ---------- Persistent assistant widget ---------- */
+
+.assistant {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.assistant.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.assistant__bubble {
+  position: relative;
+  width: min(280px, 72vw);
+  padding: var(--space-4);
+  background: linear-gradient(160deg, rgba(29, 36, 54, 0.95), rgba(18, 24, 40, 0.95));
+  border: 1px solid rgba(91, 140, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.35s var(--ease-soft), transform 0.35s var(--ease-out);
+  pointer-events: none;
+}
+
+.assistant__bubble.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.assistant__bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 30px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-right: 1px solid rgba(91, 140, 255, 0.35);
+  border-bottom: 1px solid rgba(91, 140, 255, 0.35);
+  transform: rotate(45deg);
+}
+
+.assistant__close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--color-text-muted);
+  border-radius: 4px;
+  transition: color var(--duration-fast) var(--ease-soft);
+}
+
+.assistant__close:hover {
+  color: var(--color-text-primary);
+}
+
+.assistant__bubble-text {
+  font-size: var(--text-xs);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-secondary);
+  padding-right: var(--space-4);
+}
+
+.assistant__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.assistant__link {
+  font-size: 0.65rem;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-3);
+  transition: border-color var(--duration-fast) var(--ease-soft), color var(--duration-fast) var(--ease-soft);
+}
+
+.assistant__link:hover {
+  border-color: rgba(91, 140, 255, 0.5);
+  color: var(--color-text-primary);
+}
+
+.assistant__robot-btn {
+  position: relative;
+  width: 84px;
+  height: 96px;
+  border-radius: 16px;
+  border: 1px solid rgba(91, 140, 255, 0.3);
+  background: linear-gradient(160deg, rgba(29, 36, 54, 0.9), rgba(15, 20, 34, 0.9));
+  display: grid;
+  place-items: end center;
+  padding-bottom: 6px;
+  cursor: pointer;
+  transition: border-color var(--duration-normal) var(--ease-soft), transform var(--duration-normal) var(--ease-out);
+}
+
+.assistant__robot-btn:hover {
+  border-color: rgba(91, 140, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+.assistant__robot-btn .robot {
+  transform: scale(0.52);
+  transform-origin: bottom center;
+  animation-duration: 7s;
+  pointer-events: none;
+}
+
+/* ---------- Robot keyframes ---------- */
+
+@keyframes robotBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+
+@keyframes headLook {
+  0%, 100% { rotate: 0deg; }
+  28%      { rotate: 2.5deg; }
+  55%      { rotate: -2deg; }
+  80%      { rotate: 1deg; }
+}
+
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scale(1.08); }
+}
+
+@keyframes antennaBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@keyframes eyeBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.15); }
+}
+
+@keyframes corePulse {
+  0%, 100% { opacity: 1;   transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 0.75; transform: translate(-50%, -50%) scale(0.85); }
+}
+
+@keyframes armWave {
+  0%, 100% { transform: rotate(-14deg); }
+  50%      { transform: rotate(-58deg); }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1020px) {
+  .entrance__robot { display: none; }
+  .greeting { display: none; }
+}
+
+@media (max-width: 640px) {
+  .assistant { right: 0.9rem; bottom: 0.9rem; }
+  .assistant__robot-btn { width: 68px; height: 82px; }
+  .assistant__bubble { width: min(250px, 78vw); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .robot,
+  .robot__halo,
+  .robot__antenna::after,
+  .robot__eye,
+  .robot__core,
+  .robot.is-waving .robot__arm--r {
+    animation: none;
+  }
+}

@@ -1,0 +1,247 @@
+/* ============================================================
+   PROJECTS — Dimensional project panels
+   ============================================================ */
+
+.projects {
+  padding-block: var(--space-8);
+}
+
+.projects__header {
+  margin-bottom: var(--space-9);
+  max-width: 42rem;
+}
+
+.projects__eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-5);
+}
+
+.projects__heading {
+  font-size: clamp(2rem, 4.5vw, var(--text-3xl));
+  margin-bottom: var(--space-4);
+}
+
+.projects__heading .accent {
+  color: var(--color-accent);
+}
+
+.projects__intro {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+}
+
+/* --- 3D grid --- */
+
+.projects__grid {
+  perspective: var(--perspective);
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.project-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: linear-gradient(165deg, var(--color-bg-elevated), var(--color-bg));
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(5deg + var(--tilt-x, 0deg)))
+    rotateY(calc(-8deg + var(--tilt-y, 0deg)))
+    translateZ(var(--tz, 0px));
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease-out) var(--d, 0s),
+    transform 0.45s var(--ease-soft),
+    border-color var(--duration-normal) var(--ease-soft),
+    box-shadow var(--duration-normal) var(--ease-soft);
+}
+
+.project-card.is-visible {
+  opacity: 1;
+}
+
+.project-card:hover {
+  --tz: 22px;
+  border-color: rgba(91, 140, 255, 0.45);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55);
+}
+
+/* Layered depth planes behind the card */
+.project-card::before,
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.project-card::before {
+  background: linear-gradient(165deg, #141b2b, #0d1220);
+  transform: translateZ(-18px);
+}
+
+.project-card::after {
+  background: #0a0e17;
+  opacity: 0.65;
+  transform: translateZ(-40px);
+}
+
+/* --- Visual header motifs --- */
+
+.project-card__visual {
+  position: relative;
+  height: 180px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  border-radius: 7px 7px 0 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* Humanly — lines of "humanised" text + caret */
+.project-card__visual--humanly {
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 110%, rgba(91, 140, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, #101827, #0b0f1a);
+}
+
+.vl-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 62%;
+}
+
+.vl-lines i {
+  display: block;
+  height: 7px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(91, 140, 255, 0.55), rgba(139, 92, 246, 0.35));
+}
+
+.vl-lines i:nth-child(1) { width: 92%; }
+.vl-lines i:nth-child(2) { width: 78%; }
+.vl-lines i:nth-child(3) { width: 85%; }
+.vl-lines i:nth-child(4) { width: 55%; }
+
+/* Flux Motion — particle field */
+.project-card__visual--flux {
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgba(67, 217, 232, 0.1), transparent 70%),
+    linear-gradient(180deg, #0b1220, #0a0f1c);
+}
+
+.vl-particles {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(91, 140, 255, 0.4) 1.4px, transparent 1.6px);
+  background-size: 26px 26px;
+  opacity: 0.5;
+  animation: particleDrift 14s linear infinite;
+}
+
+.vl-particles::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(67, 217, 232, 0.4);
+  border-radius: 50%;
+}
+
+/* UrbanWear — product grid */
+.project-card__visual--urbanwear {
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 110%, rgba(139, 92, 246, 0.12), transparent 70%),
+    linear-gradient(180deg, #131022, #0b0a16);
+}
+
+.vl-grid {
+  position: absolute;
+  inset: 18%;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.14) 1px, transparent 1px);
+  background-size: 33.33% 33.33%;
+}
+
+.vl-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33.33%;
+  height: 33.33%;
+  background: rgba(91, 140, 255, 0.28);
+  border: 1px solid rgba(91, 140, 255, 0.4);
+}
+
+/* --- Card body --- */
+
+.project-card__body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.project-card__index {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-accent);
+}
+
+.project-card__status {
+  font-size: 0.65rem;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-3);
+  white-space: nowrap;
+}
+
+.project-card__status--wip {
+  color: var(--color-accent-2);
+  border-color: rgba(139, 92, 246, 0.4);
+  background: var(--color-violet-dim);
+}
+
+.project-card__title {
+  font-size: var(--text-xl);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.project-card__desc {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-normal);
+}
+
+.project-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

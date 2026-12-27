@@ -1,0 +1,111 @@
+/* ============================================================
+   ANIMATIONS — Reusable keyframes
+   ============================================================ */
+
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 72px 72px; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%      { opacity: 0.45; transform: scale(0.8); }
+}
+
+@keyframes scrollDrop {
+  0%   { top: -40%; }
+  60%  { top: 100%; }
+  100% { top: 100%; }
+}
+
+/* --- 3D scene motion --- */
+
+@keyframes sceneFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -22px, 0); }
+}
+
+@keyframes crystalSpin {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes crystalCounterSpin {
+  from { transform: rotateX(0deg) rotateY(0deg); }
+  to   { transform: rotateX(-360deg) rotateY(-360deg); }
+}
+
+@keyframes ringSpinA {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to   { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+@keyframes ringSpinB {
+  from { transform: rotateX(64deg) rotateY(38deg) rotateZ(0deg); }
+  to   { transform: rotateX(64deg) rotateY(38deg) rotateZ(360deg); }
+}
+
+/* --- 3D skills tiles --- */
+
+/* Animates the `translate` property so it composes with the
+   tile's `transform` (depth + tilt) instead of fighting it. */
+@keyframes tileFloat {
+  0%, 100% { translate: 0 -7px; }
+  50%      { translate: 0 7px; }
+}
+
+@keyframes accentSpin {
+  from { rotate: 0deg; }
+  to   { rotate: 360deg; }
+}
+
+@keyframes shardFloat {
+  0%, 100% { translate: 0 -9px; }
+  50%      { translate: 0 9px; }
+}
+
+@keyframes medallionFloat {
+  0%, 100% { translate: 0 -8px; }
+  50%      { translate: 0 8px; }
+}
+
+@keyframes panelFloat {
+  0%, 100% { translate: 0 -7px; }
+  50%      { translate: 0 7px; }
+}
+
+@keyframes particleDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 26px 26px; }
+}
+
+/* --- Generic reveal helpers (used by future sections) --- */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helpers for reveal sequences */
+.reveal--delay-1 { transition-delay: 0.12s; }
+.reveal--delay-2 { transition-delay: 0.24s; }
+.reveal--delay-3 { transition-delay: 0.36s; }
+.reveal--delay-4 { transition-delay: 0.48s; }

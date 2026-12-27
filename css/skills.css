@@ -1,0 +1,223 @@
+/* ============================================================
+   SKILLS — 3D extruded tile field
+   ============================================================ */
+
+.skills {
+  padding-block: var(--space-8);
+}
+
+.skills__header {
+  margin-bottom: var(--space-6);
+  max-width: 40rem;
+}
+
+.skills__eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-5);
+}
+
+.skills__heading {
+  font-size: clamp(2rem, 4.5vw, var(--text-3xl));
+  margin-bottom: var(--space-4);
+}
+
+.skills__heading .accent {
+  color: var(--color-accent);
+}
+
+.skills__intro {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+}
+
+/* --- 3D stage: category clusters in shared perspective --- */
+
+.skills__stage {
+  perspective: var(--perspective);
+  transform-style: preserve-3d;
+  /* Extra top padding so first-row tips clear the header */
+  padding: 5.5rem var(--space-4) var(--space-8);
+}
+
+.skills__group {
+  transform-style: preserve-3d;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem clamp(1.4rem, 3.5vw, 2.4rem);
+  margin-bottom: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: var(--space-7);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.skills__group:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.skills__group-label {
+  flex: 0 0 100%;
+  text-align: center;
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.skill-tile {
+  position: relative;
+  width: clamp(88px, 10vw, 116px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform:
+    translateZ(calc(clamp(-64px, var(--z, 0px) + var(--tz, 0px), 64px)))
+    rotateX(var(--tilt-x, var(--rx, 0deg)))
+    rotateY(var(--tilt-y, var(--ry, 0deg)));
+  opacity: 0;
+  transition:
+    opacity 0.7s var(--ease-out) var(--d, 0s),
+    transform 0.35s var(--ease-soft);
+  animation: tileFloat var(--fd, 7s) ease-in-out var(--fdel, 0s) infinite;
+  will-change: transform;
+}
+
+.skill-tile.is-visible {
+  opacity: 1;
+}
+
+.skill-tile:hover {
+  --tz: 30px;
+}
+
+.skill-tile__face {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.skill-tile__side {
+  background: linear-gradient(180deg, #1e2126, #131519);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skill-tile__inner {
+  width: 100%;
+  height: 100%;
+  transform: translateZ(calc(var(--td, 16px) / 2));
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: linear-gradient(160deg, var(--color-bg-elevated), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color var(--duration-normal) var(--ease-soft),
+    box-shadow var(--duration-normal) var(--ease-soft);
+}
+
+.skill-tile:hover .skill-tile__inner {
+  border-color: rgba(91, 140, 255, 0.5);
+  box-shadow:
+    0 26px 55px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(91, 140, 255, 0.15);
+}
+
+.skill-tile__icon {
+  width: 44px;
+  height: 44px;
+}
+
+/* --- Hover / focus info panel --- */
+
+.skill-tile__tip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateZ(48px) translateY(6px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-3) var(--space-5);
+  max-width: 72vw;
+  text-align: center;
+  background: linear-gradient(160deg, #1d2436, #121828);
+  border: 1px solid rgba(91, 140, 255, 0.4);
+  border-radius: 6px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+  transition:
+    opacity var(--duration-fast) var(--ease-soft),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.skill-tile__tip strong {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.skill-tile__tip span {
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.skill-tile__tip em {
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.skill-tile:hover .skill-tile__tip,
+.skill-tile:focus-visible .skill-tile__tip {
+  opacity: 1;
+  transform: translateX(-50%) translateZ(48px) translateY(0);
+}
+
+.skill-tile:focus-visible {
+  outline: none;
+}
+
+.skill-tile:focus-visible .skill-tile__inner {
+  border-color: rgba(91, 140, 255, 0.5);
+}
+
+.skill-tile__name {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-normal) var(--ease-soft);
+}
+
+.skill-tile:hover .skill-tile__name {
+  color: var(--color-text-primary);
+}
+
+.skill-tile--text .skill-tile__inner {
+  background: linear-gradient(160deg, rgba(91, 140, 255, 0.1), var(--color-surface));
+}

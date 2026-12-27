@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vikram Adhikari — Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Vikram Adhikari — Computer Science student and developer building digital experiences through code, creativity and technology.">
+  <meta name="theme-color" content="#131416">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/entrance.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/achievements.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/robot.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Scripts -->
+  <script src="js/main.js" defer></script>
+  <script src="js/3d/scene-manager.js" defer></script>
+  <script src="js/3d/object-interactions.js" defer></script>
+  <script src="js/entrance.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/interactions.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/robot.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="entrance" id="top">
+    <!-- Ambient backdrop -->
+    <div class="entrance__bg" aria-hidden="true">
+      <div class="entrance__grid"></div>
+      <div class="entrance__glow"></div>
+    </div>
+
+    <!-- Top bar -->
+    <div class="entrance__topbar">
+      <span class="entrance__mark">VA<span>.</span></span>
+      <span class="availability" title="Open to opportunities">
+        <span class="availability__dot" aria-hidden="true"></span>
+        Available
+      </span>
+    </div>
+
+    <!-- 3D floating element -->
+    <div class="scene-3d" aria-hidden="true">
+      <div class="scene-3d__tilt">
+        <div class="ring ring--a"><span class="ring__satellite"></span></div>
+        <div class="ring ring--b"><span class="ring__satellite"></span></div>
+        <div class="crystal">
+          <div class="crystal__face crystal__face--front"></div>
+          <div class="crystal__face crystal__face--back"></div>
+          <div class="crystal__face crystal__face--right"></div>
+          <div class="crystal__face crystal__face--left"></div>
+          <div class="crystal__face crystal__face--top"></div>
+          <div class="crystal__face crystal__face--bottom"></div>
+          <div class="crystal__face crystal__face--inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero content -->
+    <main class="entrance__content" id="main">
+      <p class="entrance__eyebrow">Hello, I'm</p>
+      <h1 class="entrance__name">VIKRAM<br>ADHIKARI<span class="accent">.</span></h1>
+      <p class="entrance__role">Computer Science Student &amp; Developer</p>
+      <p class="entrance__tagline">
+        Building digital experiences through code, creativity and technology.
+      </p>
+      <button class="btn-explore" id="exploreBtn" type="button">
+        Explore My World
+        <span class="btn-explore__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </main>
+
+    <!-- Scroll indicator -->
+    <div class="entrance__scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <span class="scroll-hint"></span>
+    </div>
+
+    <!-- VIKRAM robot + greeting -->
+    <div class="entrance__robot" id="heroRobot" aria-hidden="true">
+      <div class="robot">
+        <span class="robot__halo"></span>
+        <span class="robot__antenna"></span>
+        <span class="robot__head">
+          <i class="robot__eye robot__eye--l"></i>
+          <i class="robot__eye robot__eye--r"></i>
+          <i class="robot__mouth"></i>
+        </span>
+        <span class="robot__neck"></span>
+        <span class="robot__torso"><i class="robot__core"></i></span>
+        <span class="robot__arm robot__arm--l"></span>
+        <span class="robot__arm robot__arm--r"></span>
+        <span class="robot__base"></span>
+      </div>
+    </div>
+
+    <div class="greeting" id="greeting">
+      <p class="greeting__text">
+        Hey there! &#128075; Welcome to Vikram's Digital Universe.
+        I'm <strong>VIKRAM</strong>, your virtual guide.
+      </p>
+      <button class="greeting__cta" id="greetingExplore" type="button">
+        Let's Explore <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Future sections mount here via JS (sections/*.html) -->
+  <div id="sections-root"></div>
+
+  <!-- VIKRAM persistent assistant -->
+  <div class="assistant" id="assistant">
+    <div class="assistant__bubble" id="assistantBubble">
+      <button class="assistant__close" id="assistantClose" type="button" aria-label="Close">&times;</button>
+      <p class="assistant__bubble-text" id="assistantText"></p>
+      <div class="assistant__links">
+        <button class="assistant__link" type="button" data-goto="about">About</button>
+        <button class="assistant__link" type="button" data-goto="skills">Skills</button>
+        <button class="assistant__link" type="button" data-goto="projects">Projects</button>
+        <button class="assistant__link" type="button" data-goto="contact">Contact</button>
+      </div>
+    </div>
+    <button class="assistant__robot-btn" id="assistantRobot" type="button" aria-label="VIKRAM — portfolio assistant">
+      <span class="robot" aria-hidden="true">
+        <span class="robot__halo"></span>
+        <span class="robot__antenna"></span>
+        <span class="robot__head">
+          <i class="robot__eye robot__eye--l"></i>
+          <i class="robot__eye robot__eye--r"></i>
+          <i class="robot__mouth"></i>
+        </span>
+        <span class="robot__neck"></span>
+        <span class="robot__torso"><i class="robot__core"></i></span>
+        <span class="robot__arm robot__arm--l"></span>
+        <span class="robot__arm robot__arm--r"></span>
+        <span class="robot__base"></span>
+      </span>
+    </button>
+  </div>
+</body>
+</html>

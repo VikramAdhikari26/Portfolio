@@ -1,0 +1,159 @@
+/* ============================================================
+   ACHIEVEMENTS — Dimensional badge cards
+   ============================================================ */
+
+.achievements {
+  padding-block: var(--space-8);
+}
+
+.achievements__header {
+  margin-bottom: var(--space-9);
+  max-width: 42rem;
+}
+
+.achievements__eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-5);
+}
+
+.achievements__heading {
+  font-size: clamp(2rem, 4.5vw, var(--text-3xl));
+}
+
+.achievements__heading .accent {
+  color: var(--color-accent);
+}
+
+.achievements__intro {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  margin-top: var(--space-4);
+}
+
+/* --- 3D stage --- */
+
+.achievements__grid {
+  perspective: var(--perspective);
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  max-width: 56rem;
+}
+
+.achv-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-7);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: linear-gradient(165deg, var(--color-bg-elevated), var(--color-bg));
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(5deg + var(--tilt-x, 0deg)))
+    rotateY(calc(-8deg + var(--tilt-y, 0deg)))
+    translateZ(var(--tz, 0px));
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease-out) var(--d, 0s),
+    transform 0.45s var(--ease-soft),
+    border-color var(--duration-normal) var(--ease-soft),
+    box-shadow var(--duration-normal) var(--ease-soft);
+}
+
+.achv-card.is-visible {
+  opacity: 1;
+}
+
+.achv-card:hover {
+  --tz: 22px;
+  border-color: rgba(91, 140, 255, 0.45);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.55);
+}
+
+.achv-card::before,
+.achv-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.achv-card::before {
+  background: linear-gradient(165deg, #141b2b, #0d1220);
+  transform: translateZ(-18px);
+}
+
+.achv-card::after {
+  background: #0a0e17;
+  opacity: 0.65;
+  transform: translateZ(-40px);
+}
+
+/* --- Medal --- */
+
+.achv-card__medal {
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(91, 140, 255, 0.18), transparent 65%),
+    var(--color-surface);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  animation: medallionFloat 7s ease-in-out infinite;
+}
+
+.achv-card__medal--hr {
+  border-color: rgba(0, 234, 100, 0.35);
+}
+
+.achv-card__medal--lc {
+  border-color: rgba(255, 161, 22, 0.35);
+}
+
+.achv-card__medal img {
+  width: 34px;
+  height: 34px;
+}
+
+/* --- Body --- */
+
+.achv-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.achv-card__value {
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.achv-card__label {
+  font-size: var(--text-lg);
+  color: var(--color-text-primary);
+}
+
+.achv-card__sub {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.achv-card:nth-child(2) { --d: 0.15s; }

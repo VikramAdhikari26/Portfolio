@@ -1,0 +1,188 @@
+/* ============================================================
+   ABOUT — Section layout & components
+   ============================================================ */
+
+.about {
+  position: relative;
+  perspective: 1100px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+  padding-block: var(--space-8);
+}
+
+.about__main,
+.about__card {
+  position: relative;
+  z-index: 1;
+}
+
+.about__eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-widest);
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-5);
+}
+
+.about__heading {
+  font-size: clamp(2rem, 4.5vw, var(--text-3xl));
+  margin-bottom: var(--space-6);
+}
+
+.about__heading .accent {
+  color: var(--color-accent);
+}
+
+.about__text {
+  color: var(--color-text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--line-height-normal);
+  max-width: 34rem;
+}
+
+.about__text + .about__text {
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+}
+
+/* --- Profile card --- */
+
+.about__card {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: linear-gradient(160deg, var(--color-bg-elevated), var(--color-bg));
+  padding: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  transform-style: preserve-3d;
+  transform:
+    rotateX(calc(4deg + var(--tilt-x, 0deg)))
+    rotateY(calc(-7deg + var(--tilt-y, 0deg)))
+    translateZ(var(--tz, 0px));
+  opacity: 0;
+  transition:
+    opacity 0.8s var(--ease-out) 0.3s,
+    transform 0.45s var(--ease-soft),
+    border-color var(--duration-normal) var(--ease-soft),
+    box-shadow var(--duration-normal) var(--ease-soft);
+}
+
+.about__card.is-visible {
+  opacity: 1;
+}
+
+.about__card:hover {
+  --tz: 16px;
+  border-color: rgba(91, 140, 255, 0.4);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+/* Layered depth planes behind the card face */
+.about__card::before,
+.about__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.about__card::before {
+  background: linear-gradient(160deg, #141b2b, #0d1220);
+  transform: translateZ(-18px);
+}
+
+.about__card::after {
+  background: #0a0e17;
+  opacity: 0.65;
+  transform: translateZ(-40px);
+}
+
+.about__portrait {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(91, 140, 255, 0.2), transparent 65%),
+    var(--color-surface);
+}
+
+.about__portrait-initials {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-accent);
+}
+
+.about__facts {
+  display: flex;
+  flex-direction: column;
+}
+
+.about__fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.about__fact:last-child {
+  border-bottom: none;
+}
+
+.about__fact dt {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.about__fact dd {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.about__interests-label {
+  font-size: var(--text-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.about__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: var(--space-2) var(--space-3);
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    border-color var(--duration-normal) var(--ease-soft),
+    color var(--duration-normal) var(--ease-soft);
+}
+
+.chip:hover {
+  border-color: rgba(91, 140, 255, 0.45);
+  color: var(--color-text-primary);
+}

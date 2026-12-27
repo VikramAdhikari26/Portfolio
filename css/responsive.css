@@ -1,0 +1,204 @@
+/* ============================================================
+   RESPONSIVE — Breakpoints & mobile behaviour
+   ============================================================ */
+
+/* ---------- Tablet & below: recenter 3D element ---------- */
+
+@media (max-width: 900px) {
+  .scene-3d {
+    left: 50%;
+    opacity: 0.5;
+  }
+
+  .entrance__glow {
+    left: 50%;
+    width: min(80vw, 560px);
+    height: min(80vw, 560px);
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .about__card {
+    max-width: 30rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .skills__stage {
+    gap: var(--space-3);
+    perspective: 800px;
+    padding-top: 4.5rem;
+  }
+
+  .skills__group {
+    gap: 4rem 0.9rem;
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+  }
+
+  .skill-tile {
+    width: clamp(78px, 21vw, 104px);
+  }
+
+  .skill-tile__tip {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .projects__header {
+    margin-bottom: var(--space-7);
+  }
+
+  .education__stage {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .edu__float {
+    position: static;
+    width: min(240px, 80%);
+    transform: none;
+    animation: none;
+  }
+
+  .edu__card {
+    width: 100%;
+    margin: 0;
+    order: -1;
+  }
+
+  .contact__stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .achievements__grid {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .entrance__topbar {
+    padding: var(--space-5) var(--container-pad);
+  }
+
+  .entrance__name {
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
+
+  .entrance__tagline {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-7);
+  }
+
+  .scene-3d {
+    /* Individual `scale` property so it composes with the
+       translate3d float animation on `transform`. */
+    scale: 0.62;
+    top: 44%;
+    left: 50%;
+  }
+
+  .scene-3d__tilt {
+    /* Flatten perspective slightly on small screens */
+    transform: rotateX(70deg) rotateZ(-14deg);
+  }
+
+  .entrance__scroll {
+    bottom: var(--space-5);
+  }
+
+  .availability {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.65rem;
+  }
+
+  .about__fact {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .about__fact dd {
+    text-align: left;
+  }
+
+  .contact__stage {
+    grid-template-columns: 1fr;
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Very small screens ---------- */
+
+@media (max-width: 380px) {
+  .entrance__name {
+    font-size: 2rem;
+  }
+
+  .btn-explore {
+    padding: var(--space-3) var(--space-5);
+    font-size: 0.7rem;
+  }
+}
+
+/* ---------- Prevent horizontal overflow everywhere ---------- */
+
+@media (max-width: 900px) {
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .entrance__grid,
+  .availability__dot,
+  .scroll-hint::after,
+  .scene-3d,
+  .crystal,
+  .crystal__face--inner,
+  .ring--a,
+  .ring--b {
+    animation: none;
+  }
+
+  /* Still reveal content instantly instead of leaving it hidden */
+  .entrance__topbar,
+  .entrance__eyebrow,
+  .entrance__name,
+  .entrance__role,
+  .entrance__tagline,
+  .btn-explore,
+  .entrance__scroll,
+  .scene-3d {
+    opacity: 1;
+    transform: none;
+  }
+}
